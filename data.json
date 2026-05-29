@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "client": "{{FIRM_NAME}}",
+    "client_full": "{{FIRM_FULL_NAME}}",
+    "client_logo": "",
+    "client_logo_scale": null,
+    "role": "{{ROLE_TITLE}}",
+    "role_short": "{{ROLE_SHORT}}",
+    "prepared_date": "{{Month YYYY}}",
+    "confidential": true,
+    "disclaimer": "",
+    "hero_tagline": "Unique In Our Space"
+  },
+
+  "gate": {
+    "enabled": true,
+    "username": "{{GATE_USERNAME}}",
+    "password": "{{GATE_PASSWORD}}",
+    "expires_at": "{{YYYY-MM-DDTHH:MM:SS-04:00}}",
+    "session_key": "{{firm_slug}}_auth"
+  },
+
+  "kpis": [
+    { "value": "[TODO: verify]", "label": "Retention",            "sub": "Of candidates G&Co helped to hire over the last 10 years are still with our clients" },
+    { "value": "[TODO: verify]", "label": "Multi-Search Clients", "sub": "Of current clients have retained G&Co for multiple searches" }
+  ],
+
+  "universe": [
+    { "value": "[TODO: verify]", "label": "Most Relevant Firms",   "sub": "{{TARGET_FIRM_TYPES}}" },
+    { "value": "[TODO: verify]", "label": "Target Candidate Pool", "sub": "{{TARGET_POOL_DESCRIPTOR}}" }
+  ],
+
+  "talent_pool": {
+    "header_label": "Most Relevant Firms",
+    "header_sublabel": "{{POOL_GROUP_NAMES_JOINED}}",
+    "open": true,
+    "groups": [
+      { "label": "{{GROUP_1_NAME}}", "firms": [] },
+      { "label": "{{GROUP_2_NAME}}", "firms": [] },
+      { "label": "{{GROUP_3_NAME}}", "firms": [] }
+    ]
+  },
+
+  "timeline": [
+    { "phase": 1, "name": "Intake",                  "weeks": "1",     "funnel": "~200+",   "bar_text": "Prospective candidates mapped across target pools",
+      "milestones": ["Search Kickoff: Define key considerations and unique value proposition. Outline search strategy and establish weekly meeting cadence."] },
+    { "phase": 2, "name": "Sourcing",                "weeks": "2",     "funnel": "~40-60",  "bar_text": "Prospective candidates interviewed &amp; assessed by G&amp;Co",
+      "milestones": ["Prospect Outreach: Begin outreach and assessment across varied target pools.", "Archetypal Profile Discussion: Review prospect profiles to refine experience criteria and analytical skills benchmarks."] },
+    { "phase": 3, "name": "Candidate Introductions", "weeks": "3-8",   "funnel": "~8-12",   "bar_text": "Candidates introduced to {{FIRM_NAME}}",
+      "milestones": ["Candidate Introductions &amp; Assessments: Commence introductions to {{FIRM_NAME}} and begin interviews with relevant stakeholders.", "Weekly Update Calls: Review feedback, iterate on candidate discussions, and continue to test hypotheses."] },
+    { "phase": 4, "name": "Finalist Candidates",     "weeks": "8-12",  "funnel": "~2-3",    "bar_text": "Finalist candidates complete a 360-day strategic business plan",
+      "milestones": ["Select Finalist Candidates: Rank order candidates based on assessment matrix.", "Business Plan: Finalists present a 90/180/270/360-day business plan &mdash; the most illuminating part of our process. Reveals how candidates think, their organizing principles, and how they react without full information in a real-time setting."] },
+    { "phase": 5, "name": "Offer Process",           "weeks": "12-13", "funnel": "",        "bar_text": "Successful Hire",
+      "milestones": ["Frame Offer: Extend offer to finalist candidate.", "References &amp; Background Check: Complete thorough reference calls and background verification before start date."] }
+  ],
+
+  "track_record": [
+    {
+      "candidate": "Candidate A",
+      "firm_desc": "[TODO: firm description]",
+      "role": "[TODO: role title]",
+      "employment_history": ["[TODO: firm (years)]"],
+      "education": "[TODO: education]"
+    }
+  ],
+
+  "partners": [],
+
+  "portal_preview": {
+    "section_heading": "III. Frictionless Client Experience",
+    "title": "The Goldsmith Client Portal",
+    "intro": "{{FIRM_NAME}} will have direct, real-time access to the search through our proprietary client portal: a single-pane view that includes candidate pipeline, interview stage tracking, assessment scorecards, and feedback in one place.",
+    "intro_secondary": "As a candidate progresses through the search process, their status updates in real time.",
+    "features": [
+      "<strong>Live pipeline view</strong> across active candidates, prospects, and formers.",
+      "<strong>Interview-stage tracking</strong> with next-step dates and context.",
+      "<strong>Log real-time feedback &amp; assessments</strong> directly in the portal.",
+      "<strong>Explore individual candidate profiles</strong>, including full employment history, education, and prior-firm context.",
+      "<strong>Built on G&amp;Co's proprietary research stack</strong>, powered by the technology and intellectual capital that is foundational to our business."
+    ],
+    "launch_note": "Launching shortly. {{FIRM_NAME}} will receive credentials at search kickoff.",
+    "mock": {
+      "client_role": "{{ROLE_SHORT}}",
+      "updated_label": "{{Updated Mon DD, YYYY}}",
+      "avatar_initials": "{{XX}}",
+      "team_label": "{{FIRM_NAME}} Team",
+      "summary": {
+        "total": 25,
+        "status_label": "Interviewing",
+        "status_week": "Wk 6 / 13",
+        "segments": [
+          { "label": "Active Candidates", "count": 8,  "color": "#4FA083" },
+          { "label": "Active Prospects",  "count": 12, "color": "#0F3F31" },
+          { "label": "Former Candidates", "count": 2,  "color": "#C44" },
+          { "label": "Former Prospects",  "count": 3,  "color": "#B89858" }
+        ]
+      },
+      "tabs": [
+        { "label": "Active Candidates",  "count": 8,  "active": true },
+        { "label": "Former Candidates",  "count": 2 },
+        { "label": "Active Prospects",   "count": 12 },
+        { "label": "Former Prospects",   "count": 3 },
+        { "label": "Assessments",        "count": 5 },
+        { "label": "Interview Feedback", "count": 14 }
+      ],
+      "rows": [
+        {
+          "status": "Active",
+          "name": "Candidate A",
+          "title": "[TODO: title]",
+          "stage_filled": 3,
+          "stage_total": 4,
+          "stage_label": "[TODO: stage]",
+          "current_firm": "[TODO: firm description]",
+          "current_firm_dates": "[TODO: years] – Present",
+          "history": [
+            { "firm": "[TODO: prior firm]", "meta": "[TODO: function · years]" }
+          ],
+          "next_step": "[TODO: next step + date]",
+          "next_step_meta": "[TODO: who]",
+          "feedback": "[TODO: feedback]",
+          "feedback_pending": false
+        }
+      ],
+      "caption": "Sample view of the {{FIRM_NAME}} search dashboard. Candidate names and firms shown are illustrative."
+    }
+  }
+}

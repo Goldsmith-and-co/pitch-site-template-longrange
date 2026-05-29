@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-doc-title>Goldsmith &amp; Co</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ivory: #F0EEEA;
+            --cream: #E8E5DF;
+            --warm-white: #F4F3F0;
+            --gold: #1A5F4A;
+            --gold-light: #2E8061;
+            --gold-dark: #0F3F31;
+            --gold-glow: rgba(26, 95, 74, 0.08);
+            --gold-border: rgba(26, 95, 74, 0.22);
+            --charcoal: #1A1A1A;
+            --ink: #2D2D2D;
+            --slate: #4A4A4A;
+            --ash: #5A5A5A;
+            --silver: #888888;
+            --mist: #E8E6E1;
+            --white: #FFFFFF;
+            --green: #2E8061;
+            --green-light: #DCEFE6;
+            --green-dark: #0F3F31;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        /* --- ENTRANCE ANIMATIONS --- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 4px 14px rgba(26, 95, 74,0.25); }
+            50%     { box-shadow: 0 6px 22px rgba(26, 95, 74,0.45); }
+        }
+        .reveal { opacity: 0; transform: translateY(24px); }
+        .reveal.in-view {
+            animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .reveal.in-view.stagger-1 { animation-delay: 0.08s; }
+        .reveal.in-view.stagger-2 { animation-delay: 0.16s; }
+        .reveal.in-view.stagger-3 { animation-delay: 0.24s; }
+        .reveal.in-view.stagger-4 { animation-delay: 0.32s; }
+        .reveal.in-view.stagger-5 { animation-delay: 0.40s; }
+        .reveal.in-view.stagger-6 { animation-delay: 0.48s; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal, .reveal.in-view { opacity: 1; transform: none; animation: none; }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+            -webkit-font-smoothing: antialiased;
+            font-size: 19px;
+        }
+
+        a { color: inherit; }
+
+        /* --- DRAFT BANNER --- */
+        /* Shown only when data.json has meta.disclaimer (auto-generated draft
+           pitches). Sticky at top so the reader sees it through the document. */
+        .draft-banner {
+            position: sticky; top: 0; z-index: 1000;
+            background: #FFC000; color: #1a1a1a;
+            padding: 10px 24px; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.02em; border-bottom: 2px solid #c89100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08); text-align: center; line-height: 1.4;
+        }
+        .draft-banner strong { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-right: 8px; }
+        .draft-banner__sep { margin: 0 8px; opacity: 0.5; }
+        .draft-banner__body { font-weight: 500; }
+        @media print { .draft-banner { position: static; } }
+
+        /* --- MASTHEAD --- */
+        .masthead { background: var(--white); border-bottom: 1px solid var(--mist); }
+        .masthead-inner {
+            max-width: 1320px; margin: 0 auto; padding: 28px 48px;
+            display: grid; grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+        .masthead-inner .brand { grid-column: 2; }
+        .masthead-inner .masthead-right { grid-column: 3; }
+        .brand { display: flex; align-items: center; gap: 20px; }
+        .brand img { height: 56px; }
+        .brand img.client-mark { height: 72px; width: auto; }
+        /* Recolor black Goldsmith logo to brand emerald */
+        img[src*="goldsmith-logo"] {
+            filter: invert(28%) sepia(46%) saturate(540%) hue-rotate(115deg) brightness(94%) contrast(85%);
+        }
+        .brand-divider { color: var(--silver); font-weight: 300; font-size: 24px; }
+        .masthead-right { text-align: right; font-size: 14.5px; color: var(--ash); line-height: 1.7; }
+        .masthead-right .confidential { color: var(--gold); letter-spacing: 2px; text-transform: none; font-size: 12px; font-weight: 600; }
+        .gold-rule { height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); }
+
+        /* --- HERO (graffiti style) --- */
+        .hero {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.32) 100%),
+                url('graffiti.png') center 38% / cover no-repeat,
+                #FFFFFF;
+            padding: 110px 0 140px;
+            position: relative; overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            border-bottom: 1px solid rgba(0,0,0,0.18);
+        }
+        /* Fallback when no graffiti.png is supplied: solid emerald wash */
+        .hero.no-bg {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 60%, var(--gold-light) 100%);
+        }
+        .hero::before { display: none; }
+        .hero-tagline {
+            position: absolute; left: 0; right: 0; bottom: 18px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 30px; font-weight: 700;
+            color: #000; letter-spacing: 0.6px; text-align: center;
+            text-shadow: 0 0 6px rgba(255,255,255,0.95), 0 0 14px rgba(255,255,255,0.7);
+            z-index: 2;
+        }
+        .hero.no-bg .hero-tagline { color: #FFF; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+        @media (max-width: 720px) { .hero-tagline { font-size: 22px; bottom: 12px; } }
+        .hero-inner { max-width: 980px; margin: 0 auto; padding: 0 48px; text-align: center; position: relative; z-index: 1; }
+        .hero-line {
+            text-align: center; color: #FFFFFF;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.7);
+        }
+        .hero-line-top {
+            font-size: 18px; letter-spacing: 3px; text-transform: none;
+            color: #FFFFFF; font-weight: 700; margin-bottom: 14px;
+        }
+        .hero-line-top .hero-pipe { margin: 0 16px; color: rgba(255,255,255,0.85); font-weight: 400; }
+        .hero-line-mid {
+            font-family: 'Bodoni Moda', 'Didot', 'Cormorant Garamond', serif;
+            font-size: 42px; font-weight: 600; color: #FFFFFF;
+            letter-spacing: 0.3px; line-height: 1.15;
+            margin: 0 0 6px; padding: 18px 0 14px;
+            position: relative; display: inline-block;
+            font-feature-settings: "liga" 1, "dlig" 1;
+        }
+        .hero-line-mid::before, .hero-line-mid::after {
+            content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 380px; height: 1.5px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 25%, #FFFFFF 50%, rgba(255,255,255,0.85) 75%, transparent 100%);
+        }
+        .hero-line-mid::before { top: 0; }
+        .hero-line-mid::after { bottom: 0; }
+        .hero-mid-wrap { text-align: center; margin-bottom: 12px; }
+        .hero-line-bot {
+            font-size: 15px; letter-spacing: 2px; text-transform: none;
+            color: #FFFFFF; font-weight: 700; white-space: nowrap;
+        }
+        .hero-line-bot .hero-pipe { margin: 0 12px; color: rgba(255,255,255,0.85); font-weight: 400; }
+
+        /* --- CONTAINER --- */
+        .container { max-width: 1320px; margin: 0 auto; padding: 56px 48px 8px; }
+
+        /* --- SECTION ANCHORS & HEADERS --- */
+        .section { scroll-margin-top: 32px; margin-bottom: 72px; }
+        .section:last-child { margin-bottom: 0; }
+        .section-header {
+            display: flex; align-items: baseline; gap: 14px;
+            margin-bottom: 24px; padding-bottom: 14px;
+            border-bottom: 1px solid var(--mist);
+        }
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif; font-size: 30px;
+            font-weight: 500; color: var(--charcoal);
+            text-align: left; line-height: 1.25; letter-spacing: 0.2px;
+        }
+
+        /* --- HERO PARTNER GRID (static logos) --- */
+        .hero-marquee {
+            background: var(--white); border-top: 1px solid var(--mist); border-bottom: 1px solid var(--mist);
+            position: relative;
+        }
+        .hero-marquee-inner { max-width: 1320px; margin: 0 auto; padding: 36px 48px; position: relative; }
+        .hero-marquee-eyebrow {
+            font-size: 14px; letter-spacing: 2.8px; text-transform: none;
+            color: var(--ash); font-weight: 600; margin-bottom: 24px; text-align: center;
+        }
+        .partner-static-grid {
+            display: flex; flex-wrap: wrap;
+            justify-content: center; align-items: center;
+            row-gap: 28px; column-gap: 36px;
+        }
+        .partner-static-item {
+            flex: 0 0 auto; width: 160px; height: 75px;
+            display: flex; align-items: center; justify-content: center; padding: 0 6px;
+            filter: grayscale(1); opacity: 0.78; transition: opacity 0.3s, filter 0.3s;
+        }
+        .partner-static-item:hover { filter: grayscale(0); opacity: 1; }
+        .partner-static-item.inverted { filter: invert(1); opacity: 0.78; }
+        .partner-static-item.inverted:hover { filter: invert(1); opacity: 1; }
+        .partner-static-item img { max-height: 65px; max-width: 100%; object-fit: contain; }
+        .partner-static-item .logo-fallback {
+            font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--charcoal);
+            font-weight: 600; letter-spacing: 0.3px; text-align: center; line-height: 1.2;
+        }
+        @media (max-width: 1100px) {
+            .partner-static-item { width: 140px; height: 68px; }
+            .partner-static-item img { max-height: 58px; }
+        }
+        @media (max-width: 720px) {
+            .partner-static-grid { column-gap: 24px; }
+            .partner-static-item { width: 120px; height: 56px; }
+            .partner-static-item img { max-height: 48px; }
+        }
+
+        /* --- TALENT POOL (COLLAPSIBLE FIRM LIST) --- */
+        .pool-card {
+            background: var(--white); border: 1px solid var(--mist);
+            border-radius: 14px; overflow: visible; margin-top: 18px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+        }
+        .pool-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 22px 32px; cursor: pointer; transition: background 0.2s;
+        }
+        .pool-header:hover { background: rgba(26, 95, 74, 0.03); }
+        .pool-header-left { display: flex; align-items: center; gap: 20px; }
+        .pool-count {
+            font-family: 'Cormorant Garamond', serif; font-size: 41px;
+            font-weight: 600; color: var(--charcoal); line-height: 1;
+        }
+        .pool-label { font-size: 18px; color: var(--charcoal); font-weight: 600; }
+        .pool-sublabel { font-size: 15px; color: var(--ash); margin-top: 3px; line-height: 1.5; }
+        .pool-chevron {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--gold-glow); border: 1px solid var(--gold-border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px; color: var(--gold-dark); transition: all 0.3s; flex-shrink: 0;
+        }
+        .pool-card.open .pool-chevron { transform: rotate(180deg); background: var(--gold); border-color: var(--gold); color: var(--white); }
+        .pool-body { display: none; padding: 18px 32px 28px; border-top: 1px solid var(--mist); }
+        .pool-card.open .pool-body { display: block; }
+        .pool-category { margin-bottom: 18px; }
+        .pool-category:last-child { margin-bottom: 0; }
+        .pool-category-label {
+            font-size: 12px; text-transform: none; letter-spacing: 2px;
+            color: var(--gold); margin-bottom: 12px; padding-bottom: 8px;
+            border-bottom: 1px solid var(--gold-border); font-weight: 600;
+        }
+        .firm-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .firm-tag {
+            display: inline-block; padding: 9px 18px; border-radius: 7px;
+            font-size: 16px; font-weight: 600; background: var(--white);
+            color: var(--charcoal); border: 1px solid var(--mist);
+            transition: all 0.2s; position: relative; cursor: default;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04); letter-spacing: 0.2px;
+        }
+        .firm-tag:hover {
+            border-color: var(--gold-border); background: var(--gold-glow);
+            color: var(--gold-dark); box-shadow: 0 2px 8px rgba(26, 95, 74,0.10);
+        }
+
+        /* --- ADDRESSABLE UNIVERSE --- */
+        .universe-wrap {
+            background: var(--white); border: 1px solid var(--mist);
+            border-radius: 14px; padding: 36px 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+        }
+        .universe-head {
+            display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;
+        }
+        .universe-head h4 {
+            font-family: 'Cormorant Garamond', serif; font-size: 24px;
+            font-weight: 600; color: var(--charcoal);
+        }
+        .kpi-strip {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+            background: var(--mist); border: 1px solid var(--mist);
+            border-radius: 12px; overflow: hidden;
+        }
+        .kpi { background: var(--white); padding: 24px 16px; text-align: center; transition: background 0.3s, transform 0.3s, box-shadow 0.3s; position: relative; }
+        .kpi:hover { background: var(--gold-glow); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26, 95, 74,0.12); z-index: 1; }
+        .kpi .value {
+            font-family: 'Cormorant Garamond', serif; font-size: 41px;
+            font-weight: 700; color: var(--charcoal); line-height: 1;
+        }
+        .kpi .value.insert { color: var(--gold-dark); font-size: 26.5px; letter-spacing: 1.5px; }
+        .kpi .label {
+            font-size: 17px; text-transform: none; letter-spacing: 1.5px;
+            color: var(--ash); margin-top: 10px; font-weight: 600;
+        }
+        .kpi .sublabel { font-size: 21px; color: var(--gold); margin-top: 4px; }
+
+        /* --- SECTION I: HIGHLIGHT REEL & TRACK RECORD --- */
+        .cs-stat-strip {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+            background: var(--mist); border: 1px solid var(--mist);
+            border-radius: 12px; overflow: hidden; margin-bottom: 36px;
+        }
+        .cs-stat-strip-2x2 {
+            grid-template-columns: repeat(2, 1fr);
+            border-radius: 0; border-left: 0; border-right: 0; margin-bottom: 0;
+        }
+        .hires-card {
+            background: var(--white); border: 1px solid var(--mist);
+            border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+        }
+        .hires-card + .hires-card { margin-top: 18px; }
+        .hires-card-head { padding: 24px 32px; }
+        .hires-card-head h3 {
+            font-family: 'Cormorant Garamond', serif; font-size: 26.5px;
+            font-weight: 600; color: var(--charcoal); margin: 0;
+        }
+        .hires-card .hires-table { margin-top: 0; }
+        .cs-stat {
+            background: var(--white); padding: 26px 18px; text-align: center;
+            transition: background 0.3s, transform 0.3s; position: relative;
+        }
+        .cs-stat:hover { background: var(--gold-glow); transform: translateY(-2px); }
+        .cs-stat .cs-stat-value {
+            font-family: 'Cormorant Garamond', serif; font-size: 43px; font-weight: 700;
+            color: var(--charcoal); line-height: 1;
+        }
+        .cs-stat .cs-stat-label {
+            font-size: 20px; text-transform: none; letter-spacing: 1.5px;
+            color: var(--ash); margin-top: 12px; font-weight: 600;
+        }
+        .cs-stat .cs-stat-sub { font-size: 22px; color: var(--gold); margin-top: 6px; }
+
+        .hires-table { width: 100%; border-collapse: collapse; }
+        .hires-table thead th {
+            text-align: left; font-size: 12px; text-transform: none; letter-spacing: 1.5px;
+            color: var(--ash); font-weight: 600; padding: 14px 18px; background: var(--warm-white);
+            border-bottom: 1px solid var(--mist); text-align: center;
+        }
+        .hires-table thead th:first-child { padding-left: 28px; }
+        .hires-table thead th:last-child { padding-right: 28px; }
+        .hires-table tbody td {
+            padding: 16px 18px; border-bottom: 1px solid var(--mist);
+            font-size: 15.5px; color: var(--ink); vertical-align: middle;
+            line-height: 1.5; text-align: center;
+        }
+        .hires-table tbody td:first-child { padding-left: 28px; }
+        .hires-table tbody td:last-child { padding-right: 28px; }
+        .hires-table tbody tr:last-child td { border-bottom: none; }
+        .hires-table tbody tr { transition: background 0.2s; }
+        .hires-table tbody tr:hover { background: rgba(26, 95, 74,0.025); }
+        .hires-table .hires-role { font-weight: 700; color: var(--gold-dark); font-size: 16px; }
+        .hires-table .hires-firm { font-size: 14.5px; color: var(--slate); font-style: italic; }
+        .hires-table .hires-emp { font-size: 14px; color: var(--ash); line-height: 1.7; }
+        .hires-table .hires-emp div { margin-bottom: 2px; }
+        .hires-table .hires-edu { font-size: 14px; color: var(--ash); line-height: 1.55; }
+
+        /* --- TIMELINE + FUNNEL --- */
+        .tf-section {
+            background: var(--white); border: 1px solid var(--mist);
+            border-radius: 16px; padding: 40px 40px 32px; box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+        }
+        .tf-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+        .tf-header h4 {
+            font-family: 'Cormorant Garamond', serif; font-size: 26.5px;
+            font-weight: 600; color: var(--charcoal);
+        }
+        .tf-badge {
+            font-size: 13px; color: var(--gold); font-weight: 600;
+            letter-spacing: 1.5px; text-transform: none;
+            background: var(--gold-glow); border: 1px solid var(--gold-border);
+            padding: 6px 16px; border-radius: 20px;
+        }
+        .tf-rows { position: relative; padding: 0; }
+        .tf-rows::before {
+            content: ''; position: absolute; left: 29px; top: 36px; bottom: 80px;
+            width: 3px; border-radius: 2px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 70%, var(--green) 100%);
+            z-index: 0;
+        }
+        .tf-row {
+            display: grid; grid-template-columns: 200px 1fr;
+            gap: 0 24px; padding: 20px 0; position: relative; z-index: 1;
+        }
+        .tf-row + .tf-row { border-top: 1px solid var(--cream); }
+        .tf-timeline-col { display: flex; align-items: flex-start; gap: 14px; padding-left: 4px; padding-top: 4px; }
+        .tf-dot {
+            width: 52px; height: 52px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 700;
+            color: var(--white); background: var(--gold);
+            box-shadow: 0 4px 20px rgba(26, 95, 74, 0.4);
+            flex-shrink: 0; position: relative; z-index: 2; letter-spacing: -0.5px;
+        }
+        .tf-row:last-child .tf-dot { background: var(--green); box-shadow: 0 4px 20px rgba(46, 128, 97, 0.4); }
+        .tf-phase-info { min-width: 0; }
+        .tf-phase-name {
+            font-family: 'Cormorant Garamond', serif; font-size: 20.5px;
+            font-weight: 600; color: var(--charcoal); line-height: 1.2;
+        }
+        .tf-phase-weeks {
+            font-size: 12px; color: var(--gold); font-weight: 600;
+            letter-spacing: 1.5px; text-transform: none; margin-top: 2px;
+        }
+        .tf-funnel-col { display: flex; flex-direction: column; gap: 8px; }
+        .tf-bar {
+            min-height: 50px; border-radius: 10px; display: flex;
+            align-items: center; padding: 10px 20px; gap: 12px;
+            color: var(--white); position: relative; overflow: hidden;
+            white-space: normal; box-sizing: border-box; max-width: 100%;
+            clip-path: inset(0 100% 0 0); transform-origin: left center;
+        }
+        .tf-bar::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+        }
+        .tf-row.visible .tf-bar { clip-path: inset(0 0 0 0); transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tf-bar-num {
+            font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 700;
+            letter-spacing: -0.3px; white-space: nowrap; flex-shrink: 0;
+        }
+        .tf-bar-text { font-size: 17.5px; font-weight: 400; opacity: 0.92; }
+        .tf-row:nth-child(1) .tf-bar { width: 100%; background: linear-gradient(135deg, #2E8061, #4FA083); box-shadow: 0 4px 20px rgba(46,128,97,0.3); }
+        .tf-row:nth-child(2) .tf-bar { width: 78%; background: linear-gradient(135deg, #1A5F4A, #2E8061); box-shadow: 0 4px 20px rgba(26,95,74,0.3); }
+        .tf-row:nth-child(3) .tf-bar { width: 52%; background: linear-gradient(135deg, #155039, #1A5F4A); box-shadow: 0 4px 20px rgba(21,80,57,0.3); }
+        .tf-row:nth-child(4) .tf-bar { width: 36%; background: linear-gradient(135deg, #0F3F31, #155039); box-shadow: 0 4px 20px rgba(15,63,49,0.3); }
+        .tf-row:nth-child(5) .tf-bar {
+            width: 22%; min-width: 120px;
+            background: linear-gradient(135deg, #2E8061, #4FA083, #2E8061);
+            background-size: 200% 100%; animation: shimmer 3.6s linear infinite;
+            box-shadow: 0 4px 20px rgba(46,128,97,0.3);
+        }
+        .tf-milestones { list-style: none; padding: 0; margin: 0; }
+        .tf-milestones li {
+            font-size: 17.5px; color: var(--ash); line-height: 1.65;
+            padding: 3px 0 3px 18px; position: relative;
+        }
+        .tf-milestones li::before {
+            content: ''; position: absolute; left: 0; top: 11px;
+            width: 6px; height: 6px; border-radius: 50%; background: var(--gold-border);
+        }
+        .tf-row:last-child .tf-milestones li::before { background: rgba(46, 128, 97, 0.35); }
+        .tf-milestones li strong { color: var(--charcoal); font-weight: 600; }
+
+        /* --- FOOTER --- */
+        .footer { background: var(--charcoal); padding: 48px; text-align: center; }
+        .footer-inner { max-width: 1320px; margin: 0 auto; }
+        .footer .logo-line {
+            font-family: 'Cormorant Garamond', serif; font-size: 19px;
+            color: var(--gold-light); margin-bottom: 8px; letter-spacing: 0.1em;
+        }
+        .footer .fine-print { font-size: 13px; color: var(--silver); line-height: 1.8; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } .cs-stat-strip { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .container { padding: 28px 20px; }
+            .masthead-inner { padding: 20px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+            .masthead-right { text-align: center; }
+            .hero { padding: 60px 0 90px; }
+            .hero-inner { padding: 0 20px; }
+            .hero-line-mid { font-size: 30px; }
+            .kpi-strip { grid-template-columns: 1fr 1fr; }
+            .tf-row { grid-template-columns: 1fr; gap: 12px; }
+            .tf-timeline-col { justify-content: flex-start; }
+            .tf-bar { width: 100% !important; max-width: 400px; white-space: normal; height: auto; padding: 10px 16px; }
+            .tf-rows::before { display: none; }
+            .universe-wrap { padding: 24px; }
+            .cs-stat-strip { grid-template-columns: 1fr 1fr; }
+            .cs-stat .cs-stat-value { font-size: 33.5px; }
+            .hires-table thead { display: none; }
+            .hires-table tbody td { display: block; padding: 10px 20px; border: none; text-align: left; }
+            .hires-table tbody tr { display: block; padding: 16px 0 8px; border-bottom: 1px solid var(--mist); }
+            .hires-table tbody tr:last-child { border-bottom: none; }
+            .hero-marquee-inner { padding: 18px 20px; }
+            .portal-preview-wrap { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            .tf-bar { clip-path: none !important; box-shadow: none !important; animation: none !important; }
+            .tf-row:nth-child(5) .tf-bar { background: linear-gradient(135deg, #2E8061, #4FA083) !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .hires-card, .universe-wrap, .tf-section, .portal-mock-frame, .firm-tag, .cs-stat, .kpi { box-shadow: none !important; }
+            @page { margin: 14mm 10mm; }
+            .hero, .hero-marquee { page-break-after: avoid; break-after: avoid; }
+            .section { page-break-inside: auto; }
+            .section-header { page-break-after: avoid; break-after: avoid; }
+            .universe-wrap, .tf-section, .portal-preview-wrap, .final-cta { page-break-inside: avoid; break-inside: avoid; }
+            .hires-card { page-break-inside: auto; }
+            .hires-card-head { page-break-after: avoid; break-after: avoid; }
+            .hires-table { page-break-inside: auto; }
+            .hires-table thead { display: table-header-group; }
+            .hires-table tr { page-break-inside: avoid; break-inside: avoid; }
+            .hires-table thead th { padding: 8px 18px !important; font-size: 10px !important; }
+            .hires-table tbody td { padding: 7px 18px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+            .tf-row, .tf-rows > * { page-break-inside: avoid; break-inside: avoid; }
+            .firm-tags { gap: 7px !important; }
+            .firm-tag { padding: 7px 14px !important; font-size: 13.5px !important; border-radius: 6px !important; box-shadow: none !important; letter-spacing: 0.1px !important; }
+            #methodology, #portal-preview { page-break-before: always; break-before: page; }
+        }
+
+        /* --- CLIENT PORTAL PREVIEW --- */
+        .portal-preview-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 36px; align-items: start; }
+        @media (max-width: 1080px) { .portal-preview-wrap { grid-template-columns: 1fr; } }
+        .portal-preview-copy h3 {
+            font-family: 'Cormorant Garamond', serif; font-size: 30px;
+            font-weight: 600; color: var(--charcoal); margin: 0 0 14px; line-height: 1.2;
+        }
+        .portal-preview-copy p { font-size: 16px; line-height: 1.7; color: var(--slate); margin: 0 0 16px; }
+        .portal-preview-copy ul.portal-preview-features { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; }
+        .portal-preview-copy ul.portal-preview-features li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--slate); }
+        .portal-preview-copy ul.portal-preview-features li::before {
+            content: ''; position: absolute; left: 0; top: 9px;
+            width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+        }
+        .portal-preview-copy ul.portal-preview-features strong { color: var(--charcoal); font-weight: 600; }
+        .portal-preview-launch {
+            font-size: 14px !important; color: var(--ash) !important;
+            border-top: 1px solid var(--mist); padding-top: 14px; margin-top: 18px !important;
+        }
+
+        /* Portal mock frame */
+        .portal-mock-wrap { display: flex; flex-direction: column; gap: 8px; }
+        .portal-mock-frame {
+            background: #FAF7F0; border: 1px solid #E5E1D8;
+            border-radius: 12px; overflow: hidden;
+            box-shadow: 0 18px 48px rgba(26, 95, 74, 0.18), 0 4px 12px rgba(0,0,0,0.05);
+            font-size: 12px; position: relative;
+        }
+        .portal-mock-frame::after {
+            content: 'ILLUSTRATIVE'; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-32deg);
+            font-family: 'Cormorant Garamond', serif; font-size: 108px; font-weight: 600;
+            color: rgba(26, 95, 74, 0.08); letter-spacing: 18px;
+            pointer-events: none; white-space: nowrap; z-index: 50;
+        }
+        .portal-mock-caption { font-size: 12px; color: var(--silver); font-style: italic; text-align: center; padding-top: 6px; }
+        .pm-bar { background: #FFF; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E5E1D8; }
+        .pm-bar-left { display: flex; align-items: center; gap: 14px; }
+        .pm-logo { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 17px; color: var(--gold-dark); letter-spacing: -0.5px; }
+        .pm-bar-client { display: flex; align-items: baseline; gap: 8px; }
+        .pm-client-name { font-weight: 600; color: var(--gold-dark); font-size: 13px; }
+        .pm-client-divider { color: var(--silver); }
+        .pm-client-role { color: var(--ash); font-size: 12px; }
+        .pm-bar-right { display: flex; align-items: center; gap: 12px; }
+        .pm-bar-meta { color: var(--silver); font-size: 11px; }
+        .pm-bar-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--gold-dark); color: #FFF; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .pm-bar-team { font-weight: 600; color: var(--gold-dark); font-size: 12px; }
+        .pm-tabs { display: flex; gap: 22px; padding: 0 18px; border-bottom: 1px solid #E5E1D8; background: #FFF; flex-wrap: wrap; }
+        .pm-tab { padding: 12px 0; font-size: 11px; font-weight: 600; color: var(--ash); display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent; }
+        .pm-tab.active { color: var(--gold-dark); border-bottom-color: var(--gold-dark); }
+        .pm-tab-badge { background: var(--gold-dark); color: #FFF; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 50%; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; }
+        .pm-body { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 18px; }
+        .pm-side { background: #FFF; border: 1px solid #E5E1D8; border-radius: 8px; padding: 16px; border-top: 3px solid var(--gold); }
+        .pm-side-title { font-size: 12px; font-weight: 600; color: var(--gold-dark); text-align: center; margin-bottom: 10px; }
+        .pm-donut-wrap { position: relative; width: 130px; height: 130px; margin: 0 auto 14px; }
+        .pm-donut-total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .pm-donut-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold-dark); font-weight: 600; }
+        .pm-donut-lbl { font-size: 10px; color: var(--silver); }
+        .pm-side-legend { display: grid; gap: 6px; font-size: 11px; color: var(--ash); }
+        .pm-side-legend-row { display: flex; align-items: center; gap: 8px; }
+        .pm-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .pm-side-status { margin-top: 14px; padding-top: 12px; border-top: 1px solid #E5E1D8; }
+        .pm-status-label { font-size: 11px; font-weight: 600; color: var(--gold-dark); margin-bottom: 6px; }
+        .pm-status-bar { height: 4px; background: #E5E1D8; border-radius: 2px; position: relative; }
+        .pm-status-bar::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: var(--gold-dark); border-radius: 2px; }
+        .pm-status-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; color: var(--ash); }
+        .pm-main { background: #FFF; border: 1px solid #E5E1D8; border-radius: 8px; padding: 14px; }
+        .pm-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+        .pm-search { flex: 1; background: #FAF7F0; border: 1px solid #E5E1D8; border-radius: 16px; padding: 6px 12px; font-size: 11px; color: var(--silver); }
+        .pm-pill { background: #FFF; border: 1px solid #E5E1D8; padding: 6px 12px; border-radius: 16px; font-size: 11px; color: var(--ash); font-weight: 500; }
+        .pm-export { background: var(--gold-dark); color: #FFF; border-radius: 6px; padding: 6px 12px; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        .pm-table { width: 100%; border-collapse: collapse; }
+        .pm-table th { text-align: left; font-size: 9.5px; font-weight: 600; color: var(--ash); letter-spacing: 0.6px; padding: 8px 6px; border-bottom: 1px solid #E5E1D8; }
+        .pm-table td { padding: 12px 6px; font-size: 11px; color: var(--ink); border-bottom: 1px solid #E5E1D8; vertical-align: top; line-height: 1.45; }
+        .pm-table tr:last-child td { border-bottom: none; }
+        .pm-status-pill { background: var(--green-light); color: var(--green-dark); padding: 3px 10px; border-radius: 10px; font-size: 10px; font-weight: 600; }
+        .pm-stage { display: flex; align-items: center; gap: 4px; }
+        .pm-stage-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-dark); border: 1.5px solid var(--gold-dark); }
+        .pm-stage-dot.empty { background: #FFF; border-color: #E5E1D8; }
+        .pm-stage-line { width: 12px; height: 1.5px; background: var(--gold-dark); }
+        .pm-stage-line.empty { background: #E5E1D8; }
+        .pm-stage-label { font-size: 9.5px; color: var(--ash); margin-top: 2px; }
+        .pm-feedback-pill { background: var(--green-light); color: var(--green-dark); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block; }
+        .pm-feedback-pill.pending { background: #F1EEDC; color: #8A7530; }
+        .pm-cell-firm { font-weight: 600; color: var(--charcoal); }
+        .pm-cell-firm-meta { font-size: 10px; color: var(--silver); margin-top: 1px; }
+        .pm-cell-name { font-weight: 600; color: var(--gold-dark); }
+        .pm-cell-step { font-weight: 600; color: var(--charcoal); }
+        .pm-cell-step-meta { font-size: 10px; color: var(--silver); margin-top: 1px; font-style: italic; }
+
+        /* --- LOGIN OVERLAY --- */
+        .login-overlay { position: fixed; inset: 0; z-index: 9999; background: var(--ivory); display: flex; align-items: center; justify-content: center; }
+        .login-box {
+            background: var(--white); border: 1px solid var(--mist);
+            border-radius: 16px; padding: 48px 44px; width: 100%; max-width: 420px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08); text-align: center;
+        }
+        .login-box img { height: 56px; margin-bottom: 24px; }
+        .login-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--charcoal); margin-bottom: 28px; }
+        .login-box input {
+            display: block; width: 100%; padding: 12px 16px; margin-bottom: 14px;
+            border: 1px solid var(--mist); border-radius: 8px; font-size: 14px;
+            font-family: 'Inter', sans-serif; color: var(--charcoal);
+            background: var(--warm-white); transition: border-color 0.2s;
+        }
+        .login-box input:focus { outline: none; border-color: var(--gold); }
+        .login-box button {
+            display: block; width: 100%; padding: 14px; border: none;
+            border-radius: 8px; font-size: 14px; font-weight: 600;
+            font-family: 'Inter', sans-serif; color: var(--white);
+            background: var(--gold); cursor: pointer; transition: background 0.2s; letter-spacing: 0.5px;
+        }
+        .login-box button:hover { background: var(--gold-dark); }
+        .login-error { color: #c0392b; font-size: 13px; margin-bottom: 14px; display: none; }
+        .expired-message { font-size: 14px; color: var(--ash); line-height: 1.6; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<!-- Login Overlay (rendered/armed from data.gate; removed entirely if gate.enabled is false) -->
+<div class="login-overlay" id="loginOverlay" style="display:none">
+    <div class="login-box" id="loginBox">
+        <img src="goldsmith-logo.png" alt="Goldsmith &amp; Co">
+        <h2 data-bind="meta.client">Goldsmith &amp; Co</h2>
+        <div class="login-error" id="loginError">Invalid username or password.</div>
+        <input type="text" id="loginUser" placeholder="Username" autocomplete="off">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button id="loginBtn">View</button>
+    </div>
+</div>
+
+<!-- Draft banner (auto-hides when meta.disclaimer is absent) -->
+<div class="draft-banner" data-show-when="meta.disclaimer" hidden>
+    <strong>Draft</strong>
+    <span class="draft-banner__sep">&middot;</span>
+    <span class="draft-banner__body" data-bind="meta.disclaimer"></span>
+</div>
+
+<!-- Masthead -->
+<div class="masthead">
+    <div class="masthead-inner">
+        <div class="brand">
+            <img src="goldsmith-logo.png" alt="Goldsmith &amp; Co">
+            <span class="brand-divider" data-show-when="meta.client_logo">&times;</span>
+            <img src="" alt="" class="client-mark" data-client-logo data-show-when="meta.client_logo" hidden>
+        </div>
+        <div class="masthead-right">
+            <div class="confidential">Confidential</div>
+            Prepared for <span data-bind="meta.client">[CLIENT]</span><br>
+            <span data-bind="meta.prepared_date">[DATE]</span>
+        </div>
+    </div>
+</div>
+<div class="gold-rule"></div>
+
+<!-- Hero -->
+<div class="hero" id="hero">
+    <div class="hero-inner">
+        <div class="hero-line hero-line-top">
+            <span data-bind="meta.role">[ROLE]</span>
+        </div>
+        <div class="hero-mid-wrap"><div class="hero-line hero-line-mid" data-bind="meta.client">[CLIENT]</div></div>
+        <div class="hero-line hero-line-bot">
+            <span>Demonstrated Success</span><span class="hero-pipe">|</span><span>Our Process</span><span class="hero-pipe">|</span><span>Client Portal</span>
+        </div>
+    </div>
+    <div class="hero-tagline" data-bind="meta.hero_tagline">Unique In Our Space</div>
+</div>
+
+<!-- Selected client partnerships (static logo grid) -->
+<div class="hero-marquee" id="heroMarquee">
+    <div class="hero-marquee-inner">
+        <div class="hero-marquee-eyebrow">Selected Client Partnerships</div>
+        <div class="partner-static-grid" id="partnerGrid"></div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- I. Demonstrated Success -->
+    <section id="archetypes" class="section">
+        <div class="section-header"><h2>I. Demonstrated Success</h2></div>
+        <div class="hires-card" id="highlightReelCard">
+            <div class="hires-card-head"><h3>Highlight Reel</h3></div>
+            <div class="cs-stat-strip cs-stat-strip-2x2" id="caseStatStrip"></div>
+        </div>
+        <div class="hires-card">
+            <div class="hires-card-head"><h3>Relevant Projects</h3></div>
+            <table class="hires-table">
+                <thead>
+                    <tr>
+                        <th style="width:11%">Candidate</th>
+                        <th style="width:24%">Firm Description</th>
+                        <th style="width:17%">Role</th>
+                        <th style="width:30%">Employment History</th>
+                        <th style="width:18%">Education</th>
+                    </tr>
+                </thead>
+                <tbody id="hiresTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- II. Our Process -->
+    <section id="methodology" class="section">
+        <div class="section-header"><h2>II. Our Process</h2></div>
+
+        <!-- Target Pools -->
+        <div class="universe-wrap">
+            <div class="universe-head"><h4>Illustrative Talent Pool</h4></div>
+            <div class="kpi-strip" id="universeStrip"></div>
+        </div>
+        <div id="talentPoolSection"></div>
+
+        <!-- Search Phases timeline -->
+        <div class="tf-section" style="margin-top: 28px;">
+            <div class="tf-header">
+                <h4>Search Phases &mdash; Timeline &amp; Funnel</h4>
+                <div class="tf-badge">13-Week Engagement</div>
+            </div>
+            <div class="tf-rows" id="tfRows"></div>
+        </div>
+    </section>
+
+    <!-- III. Frictionless Client Experience -->
+    <section id="portal-preview" class="section">
+        <div class="section-header"><h2 data-bind="portal_preview.section_heading">III. Frictionless Client Experience</h2></div>
+        <div class="portal-preview-wrap" id="portalPreviewWrap"></div>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="footer-inner">
+        <div class="logo-line">Goldsmith &amp; Co &times; <span data-bind="meta.client">[CLIENT]</span></div>
+        <div class="fine-print">
+            Demonstrated Success &#124; Our Process &#124; Client Portal<br>
+            This document is confidential and intended solely for the use of <span data-bind="meta.client">[CLIENT]</span>.<br>
+            &copy; 2026 Goldsmith &amp; Co. All rights reserved.
+        </div>
+    </div>
+</div>
+
+<script>
+async function init() {
+    let data;
+    try {
+        data = await (await fetch('./data.json')).json();
+    } catch (e) {
+        data = {};
+    }
+    armGate(data);
+    bindData(data);
+    renderHero(data);
+    renderPartnerGrid(data);
+    renderCaseStatStrip(data);
+    renderHiresTable(data);
+    renderUniverse(data);
+    renderPool(data);
+    renderTimeline(data);
+    renderPortalPreview(data);
+    armReveals();
+}
+
+/* --- LOGIN GATE (driven by data.gate) --- */
+function armGate(data) {
+    const gate = (data && data.gate) || {};
+    const overlay = document.getElementById('loginOverlay');
+    if (!overlay) return;
+
+    // No gate config or explicitly disabled: leave site open, remove overlay.
+    if (!gate.enabled) { overlay.remove(); return; }
+
+    const sessionKey = gate.session_key || 'pitch_auth';
+    const loginBox = document.getElementById('loginBox');
+    const btn = document.getElementById('loginBtn');
+    const userInput = document.getElementById('loginUser');
+    const passInput = document.getElementById('loginPass');
+    const errorEl = document.getElementById('loginError');
+
+    overlay.style.display = 'flex';
+
+    // Expiry check
+    if (gate.expires_at) {
+        const expire = new Date(gate.expires_at);
+        if (!isNaN(expire) && new Date() > expire) {
+            loginBox.innerHTML =
+                '<img src="goldsmith-logo.png" alt="Goldsmith & Co">' +
+                '<h2>Link Expired</h2>' +
+                '<p class="expired-message">This overview has expired.<br><br>Please contact Goldsmith &amp; Co for access.</p>';
+            return;
+        }
+    }
+
+    if (sessionStorage.getItem(sessionKey) === '1') { overlay.style.display = 'none'; }
+
+    const expectUser = (gate.username || '').trim().toLowerCase();
+    const expectPass = gate.password || '';
+
+    function attempt() {
+        const u = userInput.value.trim().toLowerCase();
+        const p = passInput.value;
+        if (u === expectUser && p === expectPass) {
+            sessionStorage.setItem(sessionKey, '1');
+            overlay.style.display = 'none';
+        } else {
+            errorEl.style.display = 'block';
+            passInput.value = '';
+            passInput.focus();
+        }
+    }
+    btn.addEventListener('click', attempt);
+    passInput.addEventListener('keydown', e => { if (e.key === 'Enter') attempt(); });
+    userInput.addEventListener('keydown', e => { if (e.key === 'Enter') passInput.focus(); });
+}
+
+/* --- DIRECTIVE BINDING (data-bind / data-show-when / title / logo) --- */
+function getPath(obj, path) {
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+}
+function bindData(data) {
+    document.querySelectorAll('[data-bind]').forEach(el => {
+        const v = getPath(data, el.getAttribute('data-bind'));
+        if (v != null && v !== '') el.textContent = v;
+    });
+    document.querySelectorAll('[data-show-when]').forEach(el => {
+        const v = getPath(data, el.getAttribute('data-show-when'));
+        el.hidden = !(v != null && v !== '');
+    });
+    const titleEl = document.querySelector('[data-doc-title]');
+    if (titleEl) {
+        const role = (data.meta && data.meta.role) || '';
+        const client = (data.meta && data.meta.client) || '';
+        titleEl.textContent = [role, client, 'Goldsmith & Co'].filter(Boolean).join(' | ');
+    }
+    const logo = document.querySelector('[data-client-logo]');
+    if (logo) {
+        const src = (data.meta && data.meta.client_logo) || '';
+        if (src) {
+            logo.src = src;
+            logo.alt = (data.meta && data.meta.client) || '';
+            if (data.meta && data.meta.client_logo_scale) logo.style.transform = 'scale(' + data.meta.client_logo_scale + ')';
+            logo.hidden = false;
+        }
+    }
+}
+
+function renderHero(data) {
+    // Hide graffiti background gracefully when no asset present by probing it.
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const probe = new Image();
+    probe.onerror = () => hero.classList.add('no-bg');
+    probe.src = 'graffiti.png';
+}
+
+function buildLogoImgFromSrc(name, src, fallbackClass) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = name;
+    img.loading = 'lazy';
+    img.onerror = function () {
+        this.onerror = null;
+        const span = document.createElement('span');
+        span.className = fallbackClass || 'logo-fallback';
+        span.textContent = name;
+        this.replaceWith(span);
+    };
+    return img;
+}
+function buildLogoImg(name, domain, fallbackClass) {
+    return buildLogoImgFromSrc(name, 'https://logo.clearbit.com/' + domain, fallbackClass);
+}
+
+function renderPartnerGrid(data) {
+    const grid = document.getElementById('partnerGrid');
+    const marquee = document.getElementById('heroMarquee');
+    if (!grid) return;
+    if (!Array.isArray(data.partners) || data.partners.length === 0) {
+        if (marquee) marquee.style.display = 'none';   // hide whole band if no partners
+        return;
+    }
+    grid.innerHTML = '';
+    data.partners.forEach(p => {
+        const wrap = document.createElement('div');
+        wrap.className = 'partner-static-item' + (p.invert ? ' inverted' : '');
+        let node;
+        if (p.logo) node = buildLogoImgFromSrc(p.name, p.logo, 'logo-fallback');
+        else if (p.domain) node = buildLogoImg(p.name, p.domain, 'logo-fallback');
+        else { node = document.createElement('span'); node.className = 'logo-fallback'; node.textContent = p.name; }
+        if (p.scale && node.tagName === 'IMG') node.style.transform = 'scale(' + p.scale + ')';
+        wrap.appendChild(node);
+        grid.appendChild(wrap);
+    });
+}
+
+function renderCaseStatStrip(data) {
+    const host = document.getElementById('caseStatStrip');
+    const card = document.getElementById('highlightReelCard');
+    if (!host) return;
+    const kpis = Array.isArray(data.kpis) ? data.kpis : [];
+    if (kpis.length === 0) { if (card) card.style.display = 'none'; return; }
+    host.innerHTML = kpis.map(k => `
+        <div class="cs-stat">
+            <div class="cs-stat-value">${k.value || ''}</div>
+            <div class="cs-stat-label">${k.label || ''}</div>
+            <div class="cs-stat-sub">${k.sub || ''}</div>
+        </div>`).join('');
+}
+
+function renderHiresTable(data) {
+    const host = document.getElementById('hiresTableBody');
+    if (!host || !Array.isArray(data.track_record)) return;
+    host.innerHTML = data.track_record.map(t => {
+        const empList = Array.isArray(t.employment_history)
+            ? t.employment_history.map(e => `<div>${e}</div>`).join('')
+            : (t.employment_history || '');
+        return `<tr>
+            <td><div class="hires-role">${t.candidate || ''}</div></td>
+            <td class="hires-firm">${t.firm_desc || ''}</td>
+            <td>${t.role || ''}</td>
+            <td class="hires-emp">${empList}</td>
+            <td class="hires-edu">${t.education || ''}</td>
+        </tr>`;
+    }).join('');
+}
+
+function renderUniverse(data) {
+    const strip = document.getElementById('universeStrip');
+    if (!strip) return;
+    const universe = Array.isArray(data.universe) ? data.universe : [];
+    strip.style.gridTemplateColumns = `repeat(${Math.max(1, universe.length)}, 1fr)`;
+    strip.innerHTML = universe.map(k => {
+        const isInsert = (k.value || '').toString().toUpperCase().includes('INSERT');
+        return `<div class="kpi">
+            <div class="value ${isInsert ? 'insert' : ''}">${k.value || ''}</div>
+            <div class="label">${k.label || ''}</div>
+            <div class="sublabel">${k.sub || ''}</div>
+        </div>`;
+    }).join('');
+}
+
+function renderPool(data) {
+    const host = document.getElementById('talentPoolSection');
+    if (!host) return;
+    const pool = (data && data.talent_pool) || {};
+    const groups = (Array.isArray(pool.groups) ? pool.groups : []).filter(g => Array.isArray(g.firms) && g.firms.length);
+    if (groups.length === 0) { host.style.display = 'none'; return; }
+
+    const total = groups.reduce((n, g) => n + g.firms.length, 0);
+    const open = pool.open !== false;
+    const headerLabel = pool.header_label || 'Most Relevant Firms';
+    const headerSub = pool.header_sublabel || groups.map(g => g.label).join(', ');
+
+    const renderGroup = g => `
+        <div class="pool-category">
+            <div class="pool-category-label">${g.label} (${g.firms.length})</div>
+            <div class="firm-tags">${g.firms.map(f => `<span class="firm-tag">${f}</span>`).join('')}</div>
+        </div>`;
+
+    host.innerHTML = `
+    <div class="pool-card${open ? ' open' : ''}" id="poolCard">
+        <div class="pool-header" onclick="document.getElementById('poolCard').classList.toggle('open')">
+            <div class="pool-header-left">
+                <div class="pool-count">${total}</div>
+                <div>
+                    <div class="pool-label">${headerLabel}</div>
+                    <div class="pool-sublabel">${headerSub}</div>
+                </div>
+            </div>
+            <div class="pool-chevron">&#9662;</div>
+        </div>
+        <div class="pool-body">${groups.map(renderGroup).join('')}</div>
+    </div>`;
+}
+
+function renderTimeline(data) {
+    const rows = document.getElementById('tfRows');
+    if (!rows || !Array.isArray(data.timeline)) return;
+    rows.innerHTML = data.timeline.map(p => {
+        const milestones = (p.milestones || []).map(m => {
+            const colonIdx = m.indexOf(':');
+            return colonIdx > -1
+                ? `<li><strong>${m.substring(0, colonIdx)}:</strong>${m.substring(colonIdx + 1)}</li>`
+                : `<li>${m}</li>`;
+        }).join('');
+        const isRange = /[-–]/.test(p.weeks);
+        const weekLabel = isRange ? '~Weeks' : '~Week';
+        const dotWeek = isRange ? p.weeks.split(/[-–]/)[0] : p.weeks;
+        return `<div class="tf-row">
+            <div class="tf-timeline-col">
+                <div class="tf-dot">${dotWeek}</div>
+                <div class="tf-phase-info">
+                    <div class="tf-phase-name">${p.name}</div>
+                    <div class="tf-phase-weeks">${weekLabel} ${p.weeks}</div>
+                </div>
+            </div>
+            <div class="tf-funnel-col">
+                <div class="tf-bar"><span class="tf-bar-num">${p.funnel || ''}</span> <span class="tf-bar-text">${p.bar_text || ''}</span></div>
+                <ul class="tf-milestones">${milestones}</ul>
+            </div>
+        </div>`;
+    }).join('');
+
+    const tfObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.tf-row').forEach((r, i) => setTimeout(() => r.classList.add('visible'), i * 180));
+                tfObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    tfObs.observe(rows);
+}
+
+function renderPortalPreview(data) {
+    const wrap = document.getElementById('portalPreviewWrap');
+    const section = document.getElementById('portal-preview');
+    if (!wrap) return;
+    const pp = data && data.portal_preview;
+    if (!pp) { if (section) section.style.display = 'none'; return; }
+
+    const features = (Array.isArray(pp.features) ? pp.features : []).map(f => `<li>${f}</li>`).join('');
+    const copy = `
+        <div class="portal-preview-copy">
+            <h3>${pp.title || 'The Goldsmith Client Portal'}</h3>
+            ${pp.intro ? `<p>${pp.intro}</p>` : ''}
+            ${pp.intro_secondary ? `<p>${pp.intro_secondary}</p>` : ''}
+            ${features ? `<ul class="portal-preview-features">${features}</ul>` : ''}
+            ${pp.launch_note ? `<p class="portal-preview-launch"><em>${pp.launch_note}</em></p>` : ''}
+        </div>`;
+
+    const m = pp.mock;
+    let mock = '';
+    if (m) {
+        const client = (data.meta && data.meta.client) || '';
+        const segs = (m.summary && m.summary.segments) || [];
+        // Build donut from segment counts.
+        const totalForDonut = segs.reduce((n, s) => n + (s.count || 0), 0) || 1;
+        let acc = 0;
+        const donutCircles = segs.map(s => {
+            const len = ((s.count || 0) / totalForDonut) * 100;
+            const offset = 25 - acc;            // 25 puts arc start at 12 o'clock
+            acc += len;
+            return `<circle cx="21" cy="21" r="15.915" fill="transparent" stroke="${s.color}" stroke-width="6" stroke-dasharray="${len.toFixed(1)} ${(100 - len).toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>`;
+        }).join('');
+        const legend = segs.map(s => `<div class="pm-side-legend-row"><span class="pm-dot" style="background:${s.color}"></span>${s.count} ${s.label}</div>`).join('');
+        const tabs = (m.tabs || []).map(t => `<div class="pm-tab${t.active ? ' active' : ''}">${t.label} <span class="pm-tab-badge">${t.count}</span></div>`).join('');
+        const rows = (m.rows || []).map(r => {
+            const filled = r.stage_filled || 0, totalStages = r.stage_total || 4;
+            let stage = '';
+            for (let i = 0; i < totalStages; i++) {
+                const dotEmpty = i >= filled ? ' empty' : '';
+                stage += `<span class="pm-stage-dot${dotEmpty}"></span>`;
+                if (i < totalStages - 1) { const lineEmpty = i >= filled - 1 ? ' empty' : ''; stage += `<span class="pm-stage-line${lineEmpty}"></span>`; }
+            }
+            const history = (r.history || []).map((h, idx) => `
+                <div class="pm-cell-firm"${idx ? ' style="margin-top:6px"' : ''}>${h.firm || ''}</div>
+                <div class="pm-cell-firm-meta">${h.meta || ''}</div>`).join('');
+            const fbClass = r.feedback_pending ? 'pm-feedback-pill pending' : 'pm-feedback-pill';
+            return `<tr>
+                <td><span class="pm-status-pill">${r.status || 'Active'}</span></td>
+                <td><div class="pm-cell-name">${r.name || ''}</div></td>
+                <td>${r.title || ''}</td>
+                <td><div class="pm-stage">${stage}</div><div class="pm-stage-label">${r.stage_label || ''}</div></td>
+                <td><div class="pm-cell-firm">${r.current_firm || ''}</div><div class="pm-cell-firm-meta">${r.current_firm_dates || ''}</div></td>
+                <td>${history}</td>
+                <td><div class="pm-cell-step">${r.next_step || ''}</div><div class="pm-cell-step-meta">${r.next_step_meta || ''}</div></td>
+                <td><span class="${fbClass}">${r.feedback || ''}</span></td>
+            </tr>`;
+        }).join('');
+
+        mock = `
+        <div class="portal-mock-wrap">
+            <div class="portal-mock-frame">
+                <div class="pm-bar">
+                    <div class="pm-bar-left">
+                        <div class="pm-logo">g&amp;co</div>
+                        <div class="pm-bar-client">
+                            <span class="pm-client-name">${client}</span>
+                            <span class="pm-client-divider">&middot;</span>
+                            <span class="pm-client-role">${m.client_role || ''}</span>
+                        </div>
+                    </div>
+                    <div class="pm-bar-right">
+                        <div class="pm-bar-meta">${m.updated_label || ''}</div>
+                        <div class="pm-bar-avatar">${m.avatar_initials || ''}</div>
+                        <div class="pm-bar-team">${m.team_label || ''}</div>
+                    </div>
+                </div>
+                <div class="pm-tabs">${tabs}</div>
+                <div class="pm-body">
+                    <div class="pm-side">
+                        <div class="pm-side-title">Search Summary</div>
+                        <div class="pm-donut-wrap">
+                            <svg viewBox="0 0 42 42" width="130" height="130" aria-hidden="true">
+                                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#E5E1D8" stroke-width="6"></circle>
+                                ${donutCircles}
+                            </svg>
+                            <div class="pm-donut-total">
+                                <div class="pm-donut-num">${(m.summary && m.summary.total) != null ? m.summary.total : totalForDonut}</div>
+                                <div class="pm-donut-lbl">total</div>
+                            </div>
+                        </div>
+                        <div class="pm-side-legend">${legend}</div>
+                        <div class="pm-side-status">
+                            <div class="pm-status-label">Search Status</div>
+                            <div class="pm-status-bar"></div>
+                            <div class="pm-status-row"><span>${(m.summary && m.summary.status_label) || ''}</span><span>${(m.summary && m.summary.status_week) || ''}</span></div>
+                        </div>
+                    </div>
+                    <div class="pm-main">
+                        <div class="pm-toolbar">
+                            <div class="pm-search">Search by name, title, or firm&hellip;</div>
+                            <div class="pm-pill">&#9733; Starred</div>
+                            <div class="pm-export">&darr; Export</div>
+                        </div>
+                        <table class="pm-table">
+                            <thead><tr>
+                                <th>Status</th><th>Name</th><th>Title</th><th>Stage</th>
+                                <th>Current Firm</th><th>Employment History</th><th>Next Step</th><th>Feedback</th>
+                            </tr></thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            ${m.caption ? `<div class="portal-mock-caption">${m.caption}</div>` : ''}
+        </div>`;
+    }
+    wrap.innerHTML = copy + mock;
+}
+
+function armReveals() {
+    document.querySelectorAll('#universeStrip .kpi, #caseStatStrip .cs-stat').forEach((el, i) => {
+        el.classList.add('reveal', 'stagger-' + ((i % 6) + 1));
+    });
+    document.querySelectorAll('.tf-row, .hires-table tbody tr').forEach((el, i) => {
+        el.classList.add('reveal', 'stagger-' + ((i % 6) + 1));
+    });
+
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+        document.querySelectorAll('#universeStrip .kpi .value, #caseStatStrip .cs-stat-value').forEach(el => countUp(el));
+        return;
+    }
+    const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('in-view');
+            e.target.querySelectorAll('.kpi .value, .cs-stat-value').forEach(n => countUp(n));
+            obs.unobserve(e.target);
+        });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+function countUp(el) {
+    if (el.dataset.counted === '1') return;
+    const raw = (el.textContent || '').trim();
+    const match = raw.match(/^([~<>]?)\s*([0-9][0-9,\.]*)(.*)$/);
+    if (!match) return;
+    const prefix = match[1] || '';
+    const numStr = match[2].replace(/,/g, '');
+    const target = parseFloat(numStr);
+    if (isNaN(target)) return;
+    const suffix = match[3] || '';
+    const isInt = !/\./.test(numStr);
+    const hasComma = match[2].includes(',');
+    const duration = 1100;
+    const startTime = performance.now();
+    el.dataset.counted = '1';
+    function format(v) {
+        let s = isInt ? String(Math.round(v)) : v.toFixed(1);
+        if (hasComma) s = Number(s).toLocaleString('en-US');
+        return prefix + s + suffix;
+    }
+    function tick(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = format(target * eased);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = format(target);
+    }
+    requestAnimationFrame(tick);
+}
+
+function forceFinalState() {
+    document.querySelectorAll('.reveal').forEach(el => { el.classList.add('in-view'); el.style.opacity = '1'; el.style.transform = 'none'; });
+    document.querySelectorAll('#universeStrip .kpi .value, #caseStatStrip .cs-stat-value').forEach(el => { if (typeof countUp === 'function') countUp(el); });
+    document.querySelectorAll('.tf-row').forEach(r => r.classList.add('visible'));
+}
+window.addEventListener('beforeprint', forceFinalState);
+setTimeout(forceFinalState, 800);
+
+init();
+</script>
+
+</body>
+</html>
